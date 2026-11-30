@@ -87,11 +87,20 @@ public class MainScreenController {
         this.eventManager = eventManager;
     }
 
-    //TODO
-    public void handleWeekButton(ActionEvent event){
+    //*TODO*
+    public void handleWeekButton(ActionEvent event) {
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/week-screen.fxml"));
+            FXMLLoader fxmlLoader = new FXMLLoader(
+                    CalendarApplication.class.getResource("layouts/week-screen.fxml"));
+
             Parent newRoot = fxmlLoader.load();
+
+            // Get the WeekScreenController
+            WeekScreenController controller = fxmlLoader.getController();
+
+            // Pass the existing EventManager
+            controller.setEventManager(this.eventManager);
+
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Scene scene = stage.getScene();
             scene.setRoot(newRoot);
