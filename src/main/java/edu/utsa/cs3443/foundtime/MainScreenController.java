@@ -90,8 +90,7 @@ public class MainScreenController {
     //*TODO*
     public void handleWeekButton(ActionEvent event) {
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(
-                    CalendarApplication.class.getResource("layouts/week-screen.fxml"));
+            FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/week-screen.fxml"));
 
             Parent newRoot = fxmlLoader.load();
 
@@ -111,6 +110,28 @@ public class MainScreenController {
         }
     }
 
+    //*TODO*
+    public void handleDayButton(ActionEvent event) {
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/day-screen.fxml"));
+
+            Parent newRoot = fxmlLoader.load();
+
+            // Get the WeekScreenController
+            DayScreenController controller = fxmlLoader.getController();
+
+            // Pass the existing EventManager
+            controller.setEventManager(this.eventManager);
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = stage.getScene();
+            scene.setRoot(newRoot);
+            stage.setTitle("FoundTime: Day View");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
     //TODO
     public void handleAddEventButton(ActionEvent event){
         openEventScreen(null);
@@ -249,5 +270,10 @@ public class MainScreenController {
         }
     }
 
-
+    @FXML
+    public void handleTodayButton(ActionEvent actionEvent) {
+        today = ZonedDateTime.now();
+        dateTime = today;
+        drawCalendar();
+    }
 }
