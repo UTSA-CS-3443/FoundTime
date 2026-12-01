@@ -57,6 +57,12 @@ public class WeekScreenController {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/main-screen.fxml"));
             Parent newRoot = fxmlLoader.load();
+
+            MainScreenController controller = fxmlLoader.getController();
+
+            // Pass the existing EventManager
+            controller.setEventManager(this.eventManager);
+
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Scene scene = stage.getScene();
             scene.setRoot(newRoot);
@@ -69,17 +75,23 @@ public class WeekScreenController {
 
     //TODO
     public void handleDayButton(ActionEvent event){
-//        try {
-//            FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/day-screen.fxml"));
-//            Parent newRoot = fxmlLoader.load();
-//            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-//            Scene scene = stage.getScene();
-//            scene.setRoot(newRoot);
-//            stage.setTitle("FoundTime: Day View");
-//
-//        } catch (IOException e) {
-//            e.printStackTrace();
-//        }
+        try {
+            FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/day-screen.fxml"));
+            Parent newRoot = fxmlLoader.load();
+
+            DayScreenController controller = fxmlLoader.getController();
+
+            // Pass the existing EventManager
+            controller.setEventManager(this.eventManager);
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = stage.getScene();
+            scene.setRoot(newRoot);
+            stage.setTitle("FoundTime: Day View");
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     public void onBackButtonClick(ActionEvent actionEvent){
@@ -267,4 +279,11 @@ public class WeekScreenController {
             e.printStackTrace();
         }
     }
+
+    @FXML
+    public void handleTodayButton(ActionEvent actionEvent) {
+        currentWeekStart = LocalDate.now().with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.SUNDAY));
+        updateWeekHeader();
+    }
+
 }
