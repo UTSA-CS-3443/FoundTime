@@ -24,7 +24,7 @@ public class CalendarApplication extends Application {
 
             FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/login-screen.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 800, 450);
-            primaryStage.setTitle("Hello!");
+            primaryStage.setTitle("FoundTime: Login");
             primaryStage.setScene(scene);
             primaryStage.show();
         }

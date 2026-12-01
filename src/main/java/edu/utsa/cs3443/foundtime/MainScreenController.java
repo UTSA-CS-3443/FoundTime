@@ -197,7 +197,7 @@ public class MainScreenController {
                                 Label eventLabel = new Label(e.getName());
                                 eventLabel.setMaxWidth(Double.MAX_VALUE);
                                 eventLabel.setPadding(new Insets(1, 3, 1, 3));
-                                eventLabel.setStyle("-fx-background-color: #FFB3D4; -fx-background-radius: 3;");
+                                eventLabel.setStyle("-fx-background-color: " + eventManager.getColor(e) + ";" + "-fx-background-radius: 3;");
                                 eventLabel.setOnMouseClicked(mouseEvent -> showEvent(e));
                                 event.getChildren().add(eventLabel);
 //                        if(today.getYear() == dateTime.getYear() && today.getMonth() == dateTime.getMonth() && today.getDayOfMonth() == dateTime.getDayOfMonth()){
@@ -221,7 +221,7 @@ public class MainScreenController {
         event.setGraphic(null);
 
         Node header = pane.lookup(".header-panel");
-        if (header != null) {header.setStyle("-fx-background-color: #FFB3D4");}
+        if (header != null) {header.setStyle("-fx-background-color: " + eventManager.getColor(e) + ";" + "-fx-text-alignment: center;");}
 
         ButtonType editButton = new ButtonType("Edit", ButtonBar.ButtonData.OTHER);
 

@@ -90,16 +90,16 @@ public class EventManager {
     }
 
     public String displayEventDetails(Event e){
-        return String.format("_________________\n" +
-                        "Event Details\n" +
-                        "____________________\n\n" +
-                        "Date: %s - %s\n"+
-                        "Time: %s - %s\n"+
-                        "Location: %s\n" +
-                        "Type: %s\n" +
-                        "Description: %s\n" +
-                        "_____________________\n",
-                e.getStartDate(), e.getEndDate(), e.getStartTime(), e.getEndTime(), e.getLocation(), e.getType(), e.getDescription());
+        return String.format("     ===========================================\n" +
+                             "                   * EVENT DETAILS *              " +
+                             "     ===========================================\n" +
+                             "              Date: %s - %s\n"+
+                             "              Time: %s - %s \n"+
+                             "              Location: %s\n" +
+                             "              Type: %s\n" +
+                             "              Description: %s\n" +
+                             "     ===========================================\n",
+                e.getStartDate(), e.getEndDate(),  e.getStartTime() , e.getEndTime(), e.getLocation(), e.getType(), e.getDescription());
     }
 
     //TODO: This is gonna save to the events file??
@@ -176,6 +176,15 @@ public class EventManager {
         }
 
         //Should call the lineToEvent method
+    }
+
+    public String getColor(Event e){
+        if (e.getType().equals("Event")){
+            return "#FFB3D4";
+        } else if (e.getType().equals("Task")){
+            return "#52CCBE";
+        }
+        return "#FFB3D4";
     }
 
     @Override

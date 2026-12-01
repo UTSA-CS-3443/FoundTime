@@ -50,6 +50,7 @@ public class SignupController {
         if(!User.findUsername(username.getText())){ //if username is available.
             LoginController.currentUser = new User(username.getText(), password.getText(), nextUserID());
             User.addUser(LoginController.currentUser);
+            errorLabel.setText("New user added successfully!");
 
             //Testing
             //System.out.println(LoginController.currentUser.getUsername() + " " + LoginController.currentUser.getPassword() + " " + LoginController.currentUser.getUserID());

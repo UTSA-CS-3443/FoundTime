@@ -58,7 +58,7 @@ public class LoginController {
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             Scene scene = stage.getScene();
             scene.setRoot(newRoot);
-            stage.setTitle("FoundTime: Sign-Up");
+            stage.setTitle("FoundTime: Login");
 
         } catch (IOException e) {
             e.printStackTrace();
