@@ -249,15 +249,11 @@ public class MainScreenController {
                                 eventLabel.setStyle("-fx-background-color: " + eventManager.getColor(e) + ";" + "-fx-background-radius: 3;");
                                 eventLabel.setOnMouseClicked(mouseEvent -> showEvent(e));
                                 event.getChildren().add(eventLabel);
-//                        if(today.getYear() == dateTime.getYear() && today.getMonth() == dateTime.getMonth() && today.getDayOfMonth() == dateTime.getDayOfMonth()){
-//                            eventLabel.setStyle("-fx-background-color: #ff99c4");
-//                        }
                     }
 
                     pane.getChildren().add(event);
                 }
                     calendarPane.add(pane,j,i);
-
             }
         }
 
@@ -304,6 +300,10 @@ public class MainScreenController {
             EventScreenController controller = fxmlLoader.getController();
             if (selectedEvent != null){
                 controller.setEventToEdit(selectedEvent);
+                controller.editLabel.setText("Edit Event");
+            }
+            else{
+                controller.editLabel.setText("Add Event");
             }
 
             controller.setEventManager(this.eventManager);
