@@ -180,6 +180,7 @@ public class WeekScreenController {
         for (VBox box : allDayBoxes) {
             box.getChildren().clear();
         }
+        //TODO: IF the event starts in day 1 and crosses over to day 2, it should go in the top alongside all day events.
 
         // Go through each day of the week
         for (int day = 0; day < 7; day++) {
