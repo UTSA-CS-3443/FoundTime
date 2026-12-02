@@ -74,36 +74,50 @@
                 </HBox>
 
 
-                <HBox alignment="CENTER" prefHeight="30.0" style="-fx-padding: 0 14 0 0;">
+                <HBox alignment="CENTER" prefHeight="35.0" style="-fx-padding: 0 14 0 0;">
                     <VBox maxWidth="60.0" minWidth="60.0" prefWidth="60.0" />
 
-                    <VBox alignment="CENTER" prefWidth="100.0" style="-fx-background-color: #FFB3D4; -fx-border-color: #cc6c96; -fx-border-width: 0 1 0 0; -fx-padding: 6;" HBox.hgrow="ALWAYS">
+                    <!-- Sunday -->
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="100.0" HBox.hgrow="ALWAYS"
+                                style="-fx-background: #FFF8EF; -fx-background-color: #FFF8EF; -fx-border-color: #cc6c96; -fx-border-width: 1;">
+                        <VBox fx:id="sunAllDay" alignment="TOP_CENTER" spacing="2.0" style="-fx-background-color: #FFF8EF; -fx-padding: 2;" />
+                    </ScrollPane>
 
-                    </VBox>
+                    <!-- Monday -->
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="100.0" HBox.hgrow="ALWAYS"
+                                style="-fx-background: #FFF8EF; -fx-background-color: #FFF8EF; -fx-border-color: #cc6c96; -fx-border-width: 1 1 1 0;">
+                        <VBox fx:id="monAllDay" alignment="TOP_CENTER" spacing="2.0" style="-fx-background-color: #FFF8EF; -fx-padding: 2;" />
+                    </ScrollPane>
 
-                    <VBox alignment="CENTER" prefWidth="100.0" style="-fx-background-color: #FFB3D4; -fx-border-color: #cc6c96; -fx-border-width: 0 1 0 0; -fx-padding: 6;" HBox.hgrow="ALWAYS">
+                    <!-- Tuesday -->
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="100.0" HBox.hgrow="ALWAYS"
+                                style="-fx-background: #FFF8EF; -fx-background-color: #FFF8EF; -fx-border-color: #cc6c96; -fx-border-width: 1 1 1 0;">
+                        <VBox fx:id="tueAllDay" alignment="TOP_CENTER" spacing="2.0" style="-fx-background-color: #FFF8EF; -fx-padding: 2;" />
+                    </ScrollPane>
 
-                    </VBox>
+                    <!-- Wednesday -->
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="100.0" HBox.hgrow="ALWAYS"
+                                style="-fx-background: #FFF8EF; -fx-background-color: #FFF8EF; -fx-border-color: #cc6c96; -fx-border-width: 1 1 1 0;">
+                        <VBox fx:id="wedAllDay" alignment="TOP_CENTER" spacing="2.0" style="-fx-background-color: #FFF8EF; -fx-padding: 2;" />
+                    </ScrollPane>
 
-                    <VBox alignment="CENTER" prefWidth="100.0" style="-fx-background-color: #FFB3D4; -fx-border-color: #cc6c96; -fx-border-width: 0 1 0 0; -fx-padding: 6;" HBox.hgrow="ALWAYS">
+                    <!-- Thursday -->
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="100.0" HBox.hgrow="ALWAYS"
+                                style="-fx-background: #FFF8EF; -fx-background-color: #FFF8EF; -fx-border-color: #cc6c96; -fx-border-width: 1 1 1 0;">
+                        <VBox fx:id="thuAllDay" alignment="TOP_CENTER" spacing="2.0" style="-fx-background-color: #FFF8EF; -fx-padding: 2;" />
+                    </ScrollPane>
 
-                    </VBox>
+                    <!-- Friday -->
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="100.0" HBox.hgrow="ALWAYS"
+                                style="-fx-background: #FFF8EF; -fx-background-color: #FFF8EF; -fx-border-color: #cc6c96; -fx-border-width: 1 1 1 0;">
+                        <VBox fx:id="friAllDay" alignment="TOP_CENTER" spacing="2.0" style="-fx-background-color: #FFF8EF; -fx-padding: 2;" />
+                    </ScrollPane>
 
-                    <VBox alignment="CENTER" prefWidth="100.0" style="-fx-background-color: #FFB3D4; -fx-border-color: #cc6c96; -fx-border-width: 0 1 0 0; -fx-padding: 6;" HBox.hgrow="ALWAYS">
-
-                    </VBox>
-
-                    <VBox alignment="CENTER" prefWidth="100.0" style="-fx-background-color: #FFB3D4; -fx-border-color: #cc6c96; -fx-border-width: 0 1 0 0; -fx-padding: 6;" HBox.hgrow="ALWAYS">
-
-                    </VBox>
-
-                    <VBox alignment="CENTER" prefWidth="100.0" style="-fx-background-color: #FFB3D4; -fx-border-color: #cc6c96; -fx-border-width: 0 1 0 0; -fx-padding: 6;" HBox.hgrow="ALWAYS">
-
-                    </VBox>
-
-                    <VBox alignment="CENTER" prefWidth="100.0" style="-fx-background-color: #FFB3D4; -fx-padding: 6;" HBox.hgrow="ALWAYS">
-
-                    </VBox>
+                    <!-- Saturday -->
+                    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="100.0" HBox.hgrow="ALWAYS"
+                                style="-fx-background: #FFF8EF; -fx-background-color: #FFF8EF; -fx-border-color: #cc6c96; -fx-border-width: 1 1 1 0;">
+                        <VBox fx:id="satAllDay" alignment="TOP_CENTER" spacing="2.0" style="-fx-background-color: #FFF8EF; -fx-padding: 2;" />
+                    </ScrollPane>
                 </HBox>
             </VBox>
         </top>

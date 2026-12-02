@@ -9,6 +9,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import edu.utsa.cs3443.foundtime.model.Event;
@@ -40,6 +41,8 @@ public class WeekScreenController {
     @FXML private Label thursday;
     @FXML private Label friday;
     @FXML private Label saturday;
+
+    @FXML private VBox sunAllDay, monAllDay, tueAllDay, wedAllDay, thuAllDay, friAllDay, satAllDay;
 
     //TODO
     public void initialize(){
@@ -172,6 +175,12 @@ public class WeekScreenController {
         weekGrid.getChildren().removeAll(displayedEventLabels);
         displayedEventLabels.clear();
 
+        // Clear previous all-day events
+        VBox[] allDayBoxes = {sunAllDay, monAllDay, tueAllDay, wedAllDay, thuAllDay, friAllDay, satAllDay};
+        for (VBox box : allDayBoxes) {
+            box.getChildren().clear();
+        }
+
         // Go through each day of the week
         for (int day = 0; day < 7; day++) {
 
@@ -190,29 +199,25 @@ public class WeekScreenController {
 
                 eventLabel.setStyle("-fx-background-color: " + eventManager.getColor(event) + ";" + "-fx-background-radius: 3;");
 
-                GridPane.setFillWidth(eventLabel, true);
-                GridPane.setFillHeight(eventLabel, true);
-                GridPane.setValignment(eventLabel, javafx.geometry.VPos.TOP);
-
-                int column = day + 1;
-                int row = event.getStartTime().getHour();
-
-                int endRow = event.getEndTime().getHour();
-                int rowSpan = endRow - row;
-
-                if (event.getEndTime().getMinute() > 0) {
-                    rowSpan++;
-                }
-
-                rowSpan = Math.max(1, rowSpan);
-
-                // Add the event using its calculated row span
-                weekGrid.add(eventLabel, column, row, 1, rowSpan);
-
-                // Allow the event to be clicked
                 eventLabel.setOnMouseClicked(e -> showEvent(event));
 
-                displayedEventLabels.add(eventLabel);
+                if (event.isAllDayEvent()) {
+                    allDayBoxes[day].getChildren().add(eventLabel);
+                } else {
+                    eventLabel.setMaxHeight(Double.MAX_VALUE);
+                    eventLabel.setMinHeight(0);
+                    GridPane.setFillWidth(eventLabel, true);
+                    GridPane.setFillHeight(eventLabel, true);
+                    GridPane.setValignment(eventLabel, javafx.geometry.VPos.TOP);
+
+                    int column = day + 1;
+                    int row = event.getStartTime().getHour();
+                    int endRow = event.getEndTime().getHour();
+                    int rowSpan = Math.max(1, endRow - row + (event.getEndTime().getMinute() > 0 ? 1 : 0));
+
+                    weekGrid.add(eventLabel, column, row, 1, rowSpan);
+                    displayedEventLabels.add(eventLabel);
+                }
             }
         }
     }

@@ -40,6 +40,8 @@ public class DayScreenController {
     @FXML private Label dayOfWeekLabel;
     @FXML private Label dayNumberLabel;
 
+    @FXML private VBox dayAllDay;
+
     //TODO
     public void initialize(){
         updateDayHeader();
@@ -160,27 +162,29 @@ public class DayScreenController {
                     "-fx-background-color: " + eventManager.getColor(event) + ";" + "-fx-background-radius: 3;"
             );
 
-            GridPane.setFillWidth(eventLabel, true);
-            GridPane.setFillHeight(eventLabel, true);
-            GridPane.setValignment(eventLabel, VPos.TOP);
+            if (event.isAllDayEvent()) {
+                if (dayAllDay != null) {
+                    dayAllDay.getChildren().add(eventLabel);
+                }
+            } else {
+                eventLabel.setMaxHeight(Double.MAX_VALUE);
+                eventLabel.setMinHeight(0);
+                GridPane.setFillWidth(eventLabel, true);
+                GridPane.setFillHeight(eventLabel, true);
+                GridPane.setValignment(eventLabel, javafx.geometry.VPos.TOP);
 
-            int column = 1; // Column 0 is time labels, Column 1 is the day's events
-            int row = event.getStartTime().getHour();
+                int column = 1;
+                int row = event.getStartTime().getHour();
+                int endRow = event.getEndTime().getHour();
+                int rowSpan = endRow - row;
 
-            int endRow = event.getEndTime().getHour();
-            int rowSpan = endRow - row;
+                if (event.getEndTime().getMinute() > 0) {
+                    rowSpan++;
+                }
 
-            if (event.getEndTime().getMinute() > 0) {
-                rowSpan++;
+                dayGrid.add(eventLabel, column, row, 1, rowSpan);
+                displayedEventLabels.add(eventLabel);
             }
-
-            rowSpan = Math.max(1, rowSpan);
-
-            dayGrid.add(eventLabel, column, row, 1, rowSpan);
-
-            eventLabel.setOnMouseClicked(e -> showEvent(event));
-
-            displayedEventLabels.add(eventLabel);
         }
     }
 
