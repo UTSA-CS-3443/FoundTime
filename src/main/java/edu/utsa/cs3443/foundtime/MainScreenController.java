@@ -207,9 +207,9 @@ public class MainScreenController {
         yearLabel.setText(String.valueOf(dateTime.getYear()));
 
         calendarPane.getChildren().clear();
-        calendarPane.setStyle("-fx-background-color: black; -fx-padding: 1;");
-        calendarPane.setHgap(1);
-        calendarPane.setVgap(1);
+        calendarPane.setStyle("-fx-background-color: #FFF8EF; -fx-padding: 1;");
+        calendarPane.setHgap(2);
+        calendarPane.setVgap(2);
 
 
         int endOfMonth = dateTime.getMonth().maxLength();
@@ -220,7 +220,7 @@ public class MainScreenController {
         for (int i = 0; i < 6; i++){
             for (int j = 0; j < 7; j++){
                 StackPane pane = new StackPane();
-                pane.setStyle("-fx-background-color: #FFF8EF");
+                pane.setStyle("-fx-background-color: #EEE0E1");
 
                 //adds date text for each box
                 int calcDate = (j+1)+(7*i);
