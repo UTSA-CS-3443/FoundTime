@@ -174,7 +174,6 @@ public class EventManager {
         } catch (IOException e) {
             System.err.println("Details: " + e.getMessage());
         }
-
         //Should call the lineToEvent method
     }
 

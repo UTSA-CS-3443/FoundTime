@@ -101,6 +101,13 @@
 
             <CheckBox fx:id="allDayCheckBox" text="All day"/>
 
+            <Label text="Event Type:" >
+                <font>
+                    <Font name="HeadlandOne" size="12.0" />
+                </font>
+            </Label>
+            <ComboBox fx:id="typeComboBox" promptText="Select Type" prefWidth="200.0" />
+
         </VBox>
     </HBox>
 

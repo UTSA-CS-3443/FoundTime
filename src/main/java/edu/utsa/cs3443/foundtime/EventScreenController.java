@@ -23,6 +23,7 @@ import javafx.scene.control.DatePicker;
 public class EventScreenController {
     public CheckBox allDayCheckBox;
     public Label editLabel;
+    public ComboBox<String> typeComboBox;
     private EventManager eventManager;
     private Event selectedEvent;
 
@@ -91,6 +92,9 @@ public class EventScreenController {
             timeComboBox.setDisable(isNowSelected);
             timeComboBox2.setDisable(isNowSelected);
         });
+
+        typeComboBox.getItems().addAll("Event", "Task", "School", "Personal", "Meeting", "Other", "Work");
+        typeComboBox.setValue("Event");
     }
 
     //TODO
@@ -113,6 +117,8 @@ public class EventScreenController {
         allDayCheckBox.setSelected(isAllDay);
         timeComboBox.setDisable(isAllDay);
         timeComboBox2.setDisable(isAllDay);
+
+
     }
 
     //TODO
@@ -128,10 +134,12 @@ public class EventScreenController {
         LocalTime startTime = isAllDay ? LocalTime.MIDNIGHT : timeComboBox.getValue();
         LocalTime endTime = isAllDay ? LocalTime.of(23, 59) : timeComboBox2.getValue();
 
+        String type = typeComboBox.getValue();
+
         if (selectedEvent != null) {
-            eventManager.editEvent(selectedEvent, new Event(LoginController.currentUser.getUserID(), title, description, startDate, endDate, startTime, endTime, location, "Event"));
+            eventManager.editEvent(selectedEvent, new Event(LoginController.currentUser.getUserID(), title, description, startDate, endDate, startTime, endTime, location, type));
         } else {
-            eventManager.addEvent(new Event(LoginController.currentUser.getUserID(), title, description, startDate, endDate, startTime, endTime, location, "Event"));
+            eventManager.addEvent(new Event(LoginController.currentUser.getUserID(), title, description, startDate, endDate, startTime, endTime, location, type));
         }
 
         Stage stage = (Stage) titleLabel.getScene().getWindow();
