@@ -17,6 +17,9 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.paint.Color;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.animation.Animation;
 
 
 import java.net.URL;
@@ -60,12 +63,21 @@ public class MainScreenController {
     private Map<LocalDate, ArrayList<Event>> events;
     private User currentUser;
 
-
+    @FXML
+    private Label nextEventLabel;
+    private Timeline eventTimer;
 
     //TODO
     public void initialize(){
         currentUser = User.getCurrentUser();
         eventManager = new EventManager();
+        eventTimer = new Timeline(
+                new KeyFrame(javafx.util.Duration.seconds(1), event -> updateEventTimer())
+        );
+        eventTimer.setCycleCount(Animation.INDEFINITE);
+        eventTimer.play();
+        updateEventTimer();
+
         events = new HashMap<>();
         dateTime = ZonedDateTime.now();
         today = ZonedDateTime.now();
@@ -247,10 +259,6 @@ public class MainScreenController {
             EventScreenController controller = fxmlLoader.getController();
             if (selectedEvent != null){
                 controller.setEventToEdit(selectedEvent);
-                controller.editLabel.setText("Edit Event");
-            }
-            else{
-                controller.editLabel.setText("Add Event");
             }
 
             controller.setEventManager(this.eventManager);
@@ -268,6 +276,31 @@ public class MainScreenController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    private void updateEventTimer(){
+        LocalDateTime now = LocalDateTime.now();
+
+        Event nextEvent = eventManager.getCurrentUserEvents().stream()
+                .filter(e -> e.getStartDate() != null && e.getStartTime() != null)
+                .filter(e -> e.getStartDate().atTime(e.getStartTime()).isAfter(now))
+                .min(Comparator.comparing(e -> e.getStartDate().atTime(e.getStartTime())))
+                .orElse(null);
+
+        if(nextEvent == null){
+            nextEventLabel.setText("--:--:--");
+            return;
+        }
+
+        LocalDateTime start = nextEvent.getStartDate().atTime(nextEvent.getStartTime());
+        long seconds = java.time.Duration.between(now, start).getSeconds();
+        long hours = seconds /3600;
+        long minutes = (seconds % 3600) / 60;
+        long remainingSeconds = seconds % 60;
+
+        nextEventLabel.setText(
+                String.format("%02d:%02d:%02d", hours, minutes, remainingSeconds)
+        );
     }
 
     @FXML

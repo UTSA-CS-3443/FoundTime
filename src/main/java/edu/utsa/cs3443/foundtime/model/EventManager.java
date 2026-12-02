@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class EventManager {
@@ -90,16 +91,33 @@ public class EventManager {
     }
 
     public String displayEventDetails(Event e){
-        return String.format("     ===========================================\n" +
-                             "                   * EVENT DETAILS *              " +
-                             "     ===========================================\n" +
-                             "              Date: %s - %s\n"+
-                             "              Time: %s - %s \n"+
-                             "              Location: %s\n" +
-                             "              Type: %s\n" +
-                             "              Description: %s\n" +
-                             "     ===========================================\n",
-                e.getStartDate(), e.getEndDate(),  e.getStartTime() , e.getEndTime(), e.getLocation(), e.getType(), e.getDescription());
+        return String.format("_________________\n" +
+                        "Event Details\n" +
+                        "____________________\n\n" +
+                        "Date: %s - %s\n"+
+                        "Time: %s - %s\n"+
+                        "Location: %s\n" +
+                        "Type: %s\n" +
+                        "Description: %s\n" +
+                        "_____________________\n",
+                e.getStartDate(), e.getEndDate(), e.getStartTime(), e.getEndTime(), e.getLocation(), e.getType(), e.getDescription());
+    }
+
+    public String getColor(Event event) {
+        if (event == null) {
+            throw new IllegalArgumentException("event must not be null");
+        }
+
+        String type = event.getType();
+        if (type == null) {
+            return "#D3C4F3";
+        }
+
+        return switch (type.trim().toLowerCase(Locale.ROOT)) {
+            case "event" -> "#A7C7E7";
+            case "task" -> "#B7D7A8";
+            default -> "#D3C4F3";
+        };
     }
 
     //TODO: This is gonna save to the events file??
@@ -176,15 +194,6 @@ public class EventManager {
         }
 
         //Should call the lineToEvent method
-    }
-
-    public String getColor(Event e){
-        if (e.getType().equals("Event")){
-            return "#FFB3D4";
-        } else if (e.getType().equals("Task")){
-            return "#52CCBE";
-        }
-        return "#FFB3D4";
     }
 
     @Override

@@ -18,13 +18,13 @@ public class CalendarApplication extends Application {
     public void start(Stage primaryStage) {
         try{
             Font customFont = Font.loadFont(
-                    getClass().getResourceAsStream("edu/utsa/cs3443/foundtime/layouts/fonts/HeadlandOne-Regular.ttf"),
+                    getClass().getResourceAsStream("/edu/utsa/cs3443/foundtime/layouts/fonts/HeadlandOne-Regular.ttf"),
                     16
             );
 
             FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/login-screen.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 800, 450);
-            primaryStage.setTitle("FoundTime: Login");
+            primaryStage.setTitle("Hello!");
             primaryStage.setScene(scene);
             primaryStage.show();
         }
