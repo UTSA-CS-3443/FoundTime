@@ -323,38 +323,6 @@ public class MainScreenController {
         }
     }
 
-    /**
-     * Updates the countdown to the next upcoming event.
-     */
-    private void updateEventTimer(){
-        LocalDateTime now = LocalDateTime.now();
-
-        Event nextEvent = eventManager.getCurrentUserEvents().stream()
-                .filter(e -> e.getStartDate() != null && e.getStartTime() != null)
-                .filter(e -> e.getStartDate().atTime(e.getStartTime()).isAfter(now))
-                .min(Comparator.comparing(e -> e.getStartDate().atTime(e.getStartTime())))
-                .orElse(null);
-
-        if(nextEvent == null){
-            nextEventLabel.setText("--:--:--");
-            return;
-        }
-
-        LocalDateTime start = nextEvent.getStartDate().atTime(nextEvent.getStartTime());
-        long seconds = java.time.Duration.between(now, start).getSeconds();
-        long hours = seconds /3600;
-        long minutes = (seconds % 3600) / 60;
-        long remainingSeconds = seconds % 60;
-
-        nextEventLabel.setText(
-                String.format("%02d:%02d:%02d", hours, minutes, remainingSeconds)
-        );
-    }
-
-    /**
-     * Returns the displayed calendar to the current date or week.
-     * @param actionEvent the actionEvent value
-     */
     @FXML
     public void handleTodayButton(ActionEvent actionEvent) {
         today = ZonedDateTime.now();

@@ -140,28 +140,6 @@ public class EventManager {
                 e.getStartDate(), e.getEndDate(), e.getStartTime(), e.getEndTime(), e.getLocation(), e.getType(), e.getDescription());
     }
 
-    /**
-     * Returns the calendar color associated with an event's type.
-     * @param event the event value
-     * @return the resulting text
-     */
-    public String getColor(Event event) {
-        if (event == null) {
-            throw new IllegalArgumentException("event must not be null");
-        }
-
-        String type = event.getType();
-        if (type == null) {
-            return "#D3C4F3";
-        }
-
-        return switch (type.trim().toLowerCase(Locale.ROOT)) {
-            case "event" -> "#A7C7E7";
-            case "task" -> "#B7D7A8";
-            default -> "#D3C4F3";
-        };
-    }
-
     //TODO: This is gonna save to the events file??
     /**
      * Writes all stored events to the events CSV file.
@@ -248,12 +226,15 @@ public class EventManager {
         //Should call the lineToEvent method
     }
 
-    /**
-     * Returns a string representation of the EventManager object,
-     * including its list of events and the path to the events file.
-     *
-     * @return a string containing the EventManager's fields
-     */
+    public String getColor(Event e){
+        if (e.getType().equals("Event")){
+            return "#FFB3D4";
+        } else if (e.getType().equals("Task")){
+            return "#52CCBE";
+        }
+        return "#FFB3D4";
+    }
+
     @Override
     public String toString() {
         return "EventManager{" +

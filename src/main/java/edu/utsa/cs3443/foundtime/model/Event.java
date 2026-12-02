@@ -198,10 +198,7 @@ public class Event {
         return false;
     }
 
-    /**
-     * Converts the time value into display text.
-     * @return the resulting text
-     */
+
     @Override
     public String toString() {
         return "Event{" +
