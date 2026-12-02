@@ -1,66 +1,145 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.CheckBox?>
-<?import javafx.scene.control.ChoiceBox?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.DatePicker?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextArea?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.ColumnConstraints?>
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<VBox alignment="TOP_LEFT" spacing="12.0"
-      xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml"
-      fx:controller="edu.utsa.cs3443.foundtime.EventScreenController"
-      prefHeight="520.0" prefWidth="680.0">
+<?import javafx.scene.text.Font?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="edu.utsa.cs3443.foundtime.EventScreenController"
+            prefHeight="400.0" prefWidth="600.0">
     <padding>
-        <Insets top="24.0" right="28.0" bottom="24.0" left="28.0"/>
+        <Insets bottom="10.0" left="15.0" right="15.0" top="15.0" />
     </padding>
-    <Label fx:id="editLabel" text="Add Event"
-           style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
-    <GridPane hgap="12.0" vgap="12.0" prefWidth="624.0">
-        <columnConstraints>
-            <ColumnConstraints percentWidth="22.0"/>
-            <ColumnConstraints percentWidth="78.0"/>
-        </columnConstraints>
-        <Label text="Name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        <TextField fx:id="titleLabel" promptText="Event name"
-                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-        <Label text="Start date" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-        <DatePicker fx:id="startDateIn" maxWidth="Infinity"
-                    GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-        <Label text="End date" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-        <DatePicker fx:id="endDateIn" maxWidth="Infinity"
-                    GridPane.rowIndex="2" GridPane.columnIndex="1"/>
-        <Label text="Start time" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-        <ComboBox fx:id="timeComboBox" maxWidth="Infinity"
-                  GridPane.rowIndex="3" GridPane.columnIndex="1"/>
-        <Label text="End time" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-        <ComboBox fx:id="timeComboBox2" maxWidth="Infinity"
-                  GridPane.rowIndex="4" GridPane.columnIndex="1"/>
-        <Label text="Location" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-        <TextField fx:id="Location" promptText="Optional"
-                   GridPane.rowIndex="5" GridPane.columnIndex="1"/>
-        <Label text="Description" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
-        <TextArea fx:id="descriptionArea" promptText="Optional" wrapText="true"
-                  prefRowCount="3" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
-        <Label text="Type" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
-        <ChoiceBox fx:id="typeIn" maxWidth="Infinity"
-                   GridPane.rowIndex="7" GridPane.columnIndex="1"/>
-    </GridPane>
-    <CheckBox fx:id="allDayCheckBox" text="All day"/>
-    <Label fx:id="statusLabel" wrapText="true"
-           style="-fx-text-fill: #a00000;"/>
-    <HBox alignment="CENTER_RIGHT" spacing="10.0">
-        <Button fx:id="deleteButton" text="Delete" onAction="#handleDeleteButton"
-                visible="false" managed="false"/>
-        <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancelButton"/>
-        <Button fx:id="saveButton" text="Save" defaultButton="true" onAction="#handleSaveButton"/>
+
+    <VBox alignment="CENTER" spacing="2.5" style="-fx-padding: 0 0 15 20;" stylesheets="@styles.css" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="10.0">
+        <Label fx:id="LogoLabel" text="FoundTime" textFill="#383838">
+            <font>
+                <Font name="HeadlandOne" size="40.0" />
+            </font>
+        </Label>
+        <Label fx:id="editLabel" text="Edit Event" textFill="#383838">
+            <font>
+                <Font name="HeadlandOne" size="24.0" />
+            </font>
+        </Label>
+    </VBox>
+
+
+    <HBox alignment="TOP_CENTER" spacing="5.0" style="-fx-padding: 0 0 15 20;" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="110.0">
+        <VBox spacing="10.0" fillWidth="false" style="-fx-padding: 0 0 15 20;" AnchorPane.leftAnchor="75.0" AnchorPane.topAnchor="120.0">
+            <VBox spacing="5.0">
+                <Label fx:id="Title" text="Title">
+                    <font>
+                        <Font name="HeadlandOne" size="12.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="titleLabel" promptText="Add title" prefWidth="200.0" />
+            </VBox>
+
+            <VBox spacing="5.0">
+                <Label fx:id="locLabel" text="Location">
+                    <font>
+                        <Font name="HeadlandOne" size="12.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="Location" promptText="Add location" prefWidth="200.0" />
+            </VBox>
+
+
+            <VBox spacing="5.0">
+                <Label fx:id="descLabel" text="Description">
+                    <font>
+                        <Font name="HeadlandOne" size="12.0" />
+                    </font>
+                </Label>
+                <TextArea fx:id="descriptionArea"
+                          promptText="Add description"
+                          wrapText="true"
+                          prefRowCount="3"
+                          prefColumnCount="15"
+                          styleClass="custom-text-area" />
+            </VBox>
+        </VBox>
+
+        <VBox spacing="10.0" fillWidth="false" style="-fx-padding: 0 0 15 20;" AnchorPane.rightAnchor="75.0" AnchorPane.topAnchor="10.0">
+            <VBox spacing="5.0">
+                <VBox spacing="5.0">
+                    <Label fx:id="StartDate" text="Date">
+                        <font>
+                            <Font name="HeadlandOne" size="12.0" />
+                        </font>
+                    </Label>
+                </VBox>
+
+                <HBox spacing="10.0">
+                    <DatePicker fx:id="startDateIn" promptText="Select a date"/>
+                    <ComboBox fx:id="timeComboBox" promptText="Select time"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="5.0">
+                <VBox>
+                    <Label fx:id="EndDate" text="to">
+                        <font>
+                            <Font name="HeadlandOne" size="12.0" />
+                        </font>
+                    </Label>
+                </VBox>
+
+                <HBox spacing="10.0">
+                    <DatePicker fx:id="endDateIn" promptText="Select a date"/>
+                    <ComboBox fx:id="timeComboBox2" promptText="Select time"/>
+                </HBox>
+            </VBox>
+
+            <CheckBox fx:id="allDayCheckBox" text="All day"/>
+
+            <Label text="Event Type:" >
+                <font>
+                    <Font name="HeadlandOne" size="12.0" />
+                </font>
+            </Label>
+            <ComboBox fx:id="typeComboBox" promptText="Select Type" prefWidth="200.0" />
+
+        </VBox>
     </HBox>
-</VBox>
+
+
+    <HBox alignment="CENTER" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="330.0">
+        <Button fx:id="saveButton" text="Save" prefWidth="120.0" prefHeight="30.0" onAction="#handleSaveButton">
+            <font>
+                <Font name="HeadlandOne" size="12.5" />
+            </font>
+        </Button>
+    </HBox>
+
+    <HBox alignment="TOP_RIGHT" spacing="390.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="35.0">
+        <Button fx:id="cancelButton" text="Cancel" onAction="#handleCancelButton">
+            <font>
+                <Font name="HeadlandOne" size="12.5" />
+            </font>
+        </Button>
+
+        <Button fx:id="deleteButton" text="Delete" onAction="#handleDeleteButton">
+            <font>
+                <Font name="HeadlandOne" size="12.5" />
+            </font>
+
+            <graphic>
+                <ImageView fitWidth="12.5" fitHeight="12.5" preserveRatio="true">
+                    <image>
+                        <Image url="@images/deleteImage.png"/>
+                    </image>
+                </ImageView>
+            </graphic>
+        </Button>
+    </HBox>
+
+</AnchorPane>

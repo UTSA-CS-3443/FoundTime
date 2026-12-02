@@ -157,10 +157,7 @@ public class DayScreenController {
             eventLabel.setMinHeight(0);
 
             eventLabel.setStyle(
-                    "-fx-background-color: #FFB3D4;" +
-                            "-fx-background-radius: 5;" +
-                            "-fx-padding: 5;" +
-                            "-fx-text-fill: #66334A;"
+                    "-fx-background-color: " + eventManager.getColor(event) + ";" + "-fx-background-radius: 3;"
             );
 
             GridPane.setFillWidth(eventLabel, true);
@@ -195,7 +192,7 @@ public class DayScreenController {
 
         Node header = pane.lookup(".header-panel");
         if (header != null) {
-            header.setStyle("-fx-background-color: #FFB3D4");
+            header.setStyle("-fx-background-color: " + eventManager.getColor(e) + ";" + "-fx-background-radius: 3;");
         }
 
         event.setTitle("Event Details");

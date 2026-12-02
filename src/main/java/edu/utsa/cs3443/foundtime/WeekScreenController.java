@@ -188,12 +188,7 @@ public class WeekScreenController {
                 eventLabel.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
                 eventLabel.setMinHeight(0);
 
-                eventLabel.setStyle(
-                        "-fx-background-color: #FFB3D4;" +
-                                "-fx-background-radius: 5;" +
-                                "-fx-padding: 5;" +
-                                "-fx-text-fill: #66334A;"
-                );
+                eventLabel.setStyle("-fx-background-color: " + eventManager.getColor(event) + ";" + "-fx-background-radius: 3;");
 
                 GridPane.setFillWidth(eventLabel, true);
                 GridPane.setFillHeight(eventLabel, true);
@@ -229,7 +224,7 @@ public class WeekScreenController {
         event.setGraphic(null);
 
         Node header = pane.lookup(".header-panel");
-        if (header != null) {header.setStyle("-fx-background-color: #FFB3D4");}
+        if (header != null) {header.setStyle("-fx-background-color: " + eventManager.getColor(e) + ";" + "-fx-background-radius: 3;");}
 
         ButtonType editButton = new ButtonType("Edit", ButtonBar.ButtonData.OTHER);
 
