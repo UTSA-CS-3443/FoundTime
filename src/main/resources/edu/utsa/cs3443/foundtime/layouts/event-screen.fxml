@@ -80,7 +80,7 @@
 
                 <HBox spacing="10.0">
                     <DatePicker fx:id="startDateIn" promptText="Select a date"/>
-                    <ComboBox fx:id="timeComboBox" promptText="Select time"/>
+                    <ComboBox fx:id="timeComboBoxTime" promptText="Select time"/>
                 </HBox>
             </VBox>
 

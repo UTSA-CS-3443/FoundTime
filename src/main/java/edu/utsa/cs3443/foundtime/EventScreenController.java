@@ -4,12 +4,8 @@ import edu.utsa.cs3443.foundtime.model.Event;
 import edu.utsa.cs3443.foundtime.model.EventManager;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.geometry.Side;
 import javafx.scene.Node;
 import javafx.scene.control.*;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import java.io.IOException;
@@ -39,7 +35,7 @@ public class EventScreenController {
     @FXML private Button cancelButton;
     private Event eventToEdit;
 
-    @FXML private ComboBox<LocalTime> timeComboBox;
+    @FXML private ComboBox<LocalTime> timeComboBoxTime;
     @FXML private ComboBox<LocalTime> timeComboBox2;
 
     @FXML
@@ -47,14 +43,14 @@ public class EventScreenController {
         // Populate 30-minute intervals across the day
         LocalTime time = LocalTime.MIDNIGHT;
         do {
-            timeComboBox.getItems().add(time);
+            timeComboBoxTime.getItems().add(time);
             timeComboBox2.getItems().add(time);
             time = time.plusMinutes(15);
         } while (!time.equals(LocalTime.MIDNIGHT));
 
         // Format display as "9:30 AM" while keeping LocalTime objects underneath
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("h:mm a");
-        timeComboBox.setConverter(new StringConverter<LocalTime>() {
+        timeComboBoxTime.setConverter(new StringConverter<LocalTime>() {
             @Override
             public String toString(LocalTime t) {
                 return (t == null) ? "" : t.format(formatter);
@@ -78,18 +74,18 @@ public class EventScreenController {
             }
         });
 
-        timeComboBox.setValue(LocalTime.of(9, 0)); // Default to 9:00 AM
+        timeComboBoxTime.setValue(LocalTime.of(9, 0)); // Default to 9:00 AM
         timeComboBox2.setValue(LocalTime.of(9, 30)); // Default to 9:30 AM
 
-        timeComboBox.visibleProperty().bind(allDayCheckBox.selectedProperty().not());
-        timeComboBox.managedProperty().bind(allDayCheckBox.selectedProperty().not());
+        timeComboBoxTime.visibleProperty().bind(allDayCheckBox.selectedProperty().not());
+        timeComboBoxTime.managedProperty().bind(allDayCheckBox.selectedProperty().not());
 
         timeComboBox2.visibleProperty().bind(allDayCheckBox.selectedProperty().not());
         timeComboBox2.managedProperty().bind(allDayCheckBox.selectedProperty().not());
 
 
         allDayCheckBox.selectedProperty().addListener((observable, wasSelected, isNowSelected) -> {
-            timeComboBox.setDisable(isNowSelected);
+            timeComboBoxTime.setDisable(isNowSelected);
             timeComboBox2.setDisable(isNowSelected);
         });
 
@@ -108,15 +104,17 @@ public class EventScreenController {
         titleLabel.setText(selectedEvent.getName());
         startDateIn.setValue(selectedEvent.getStartDate());
         endDateIn.setValue(selectedEvent.getEndDate());
-        timeComboBox.setValue(selectedEvent.getStartTime());
+        timeComboBoxTime.setValue(selectedEvent.getStartTime());
         timeComboBox2.setValue(selectedEvent.getEndTime());
         Location.setText(selectedEvent.getLocation());
         descriptionArea.setText(selectedEvent.getDescription());
 
         boolean isAllDay = selectedEvent.isAllDayEvent();
         allDayCheckBox.setSelected(isAllDay);
-        timeComboBox.setDisable(isAllDay);
+        timeComboBoxTime.setDisable(isAllDay);
         timeComboBox2.setDisable(isAllDay);
+
+        typeComboBox.setValue(selectedEvent.getType());
 
 
     }
@@ -131,7 +129,7 @@ public class EventScreenController {
         LocalDate endDate = (endDateIn.getValue() != null) ? endDateIn.getValue() : startDate;
         boolean isAllDay = allDayCheckBox.isSelected();
 
-        LocalTime startTime = isAllDay ? LocalTime.MIDNIGHT : timeComboBox.getValue();
+        LocalTime startTime = isAllDay ? LocalTime.MIDNIGHT : timeComboBoxTime.getValue();
         LocalTime endTime = isAllDay ? LocalTime.of(23, 59) : timeComboBox2.getValue();
 
         String type = typeComboBox.getValue();
