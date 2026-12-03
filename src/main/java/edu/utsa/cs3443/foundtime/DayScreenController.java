@@ -162,6 +162,8 @@ public class DayScreenController {
                     "-fx-background-color: " + eventManager.getColor(event) + ";" + "-fx-background-radius: 3;"
             );
 
+            eventLabel.setOnMouseClicked(e -> showEvent(event));
+
             if (event.isAllDayEvent()) {
                 if (dayAllDay != null) {
                     dayAllDay.getChildren().add(eventLabel);
