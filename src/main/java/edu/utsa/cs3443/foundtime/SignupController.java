@@ -17,6 +17,9 @@ import java.io.IOException;
 import java.util.Scanner;
 
 
+/**
+ * Manages the SignupController functionality for the FoundTime calendar application.
+ */
 public class SignupController {
     @FXML private TextField username;
     @FXML private PasswordField password;
@@ -24,11 +27,18 @@ public class SignupController {
     @FXML private Label errorLabel;
 
     //TODO
+    /**
+     * Initializes the JavaFX screen after its FXML elements have been loaded.
+     */
     public void initialize(){
 
     }
 
     //TODO
+    /**
+     * Validates the sign-up information and creates a user account when possible.
+     * @param event the event value
+     */
     public void handleSignUpButton(ActionEvent event){
         if(username.getText().isEmpty() || password.getText().isEmpty()){
             errorLabel.setText("Incorrect username or password.");
@@ -77,6 +87,10 @@ public class SignupController {
     }
 
     //TODO
+    /**
+     * Opens the login screen.
+     * @param event the event value
+     */
     public void handleLoginLink(ActionEvent event){
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/login-screen.fxml"));
@@ -94,6 +108,10 @@ public class SignupController {
     //signup method not needed.
 
     //TODO
+    /**
+     * Finds the next available user ID from the user data file.
+     * @return the resulting integer value
+     */
     private int nextUserID(){
         int fileUserID = 0;
         try{

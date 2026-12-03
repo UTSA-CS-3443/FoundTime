@@ -21,6 +21,9 @@ import java.util.ArrayList;
 import java.io.IOException;
 import java.util.Optional;
 
+/**
+ * Manages the WeekScreenController functionality for the FoundTime calendar application.
+ */
 public class WeekScreenController {
     private EventManager eventManager;
     @FXML private GridPane weekGrid;
@@ -45,17 +48,28 @@ public class WeekScreenController {
     @FXML private VBox sunAllDay, monAllDay, tueAllDay, wedAllDay, thuAllDay, friAllDay, satAllDay;
 
     //TODO
+    /**
+     * Initializes the JavaFX screen after its FXML elements have been loaded.
+     */
     public void initialize(){
         updateWeekHeader();
     }
 
     //TODO
+    /**
+     * Sets the event manager used by this screen.
+     * @param eventManager the eventManager value
+     */
     public void setEventManager(EventManager eventManager){
         this.eventManager = eventManager;
         displayWeekEvents();
     }
 
     //TODO
+    /**
+     * Switches to the month calendar view.
+     * @param event the event value
+     */
     public void handleMonthButton(ActionEvent event){
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/main-screen.fxml"));
@@ -77,6 +91,10 @@ public class WeekScreenController {
     }
 
     //TODO
+    /**
+     * Switches to the day calendar view.
+     * @param event the event value
+     */
     public void handleDayButton(ActionEvent event){
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/day-screen.fxml"));
@@ -97,6 +115,10 @@ public class WeekScreenController {
         }
     }
 
+    /**
+     * Returns to the month calendar screen.
+     * @param actionEvent the actionEvent value
+     */
     public void onBackButtonClick(ActionEvent actionEvent){
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/main-screen.fxml"));
@@ -112,25 +134,44 @@ public class WeekScreenController {
     }
 
     //TODO
+    /**
+     * Opens the event editor to create a new event.
+     * @param event the event value
+     */
     public void handleAddEventButton(ActionEvent event){
         openEventScreen(null);
     }
 
     //TODO
+    /**
+     * Returns to the login screen.
+     * @param event the event value
+     */
     public void handleLogOutButton(ActionEvent event){
 
     }
 
+    /**
+     * Moves the displayed date or week backward.
+     * @param actionEvent the actionEvent value
+     */
     public void handleBackButton(ActionEvent actionEvent) {
         currentWeekStart = currentWeekStart.minusWeeks(1);
         updateWeekHeader();
     }
 
+    /**
+     * Moves the displayed date or week forward.
+     * @param actionEvent the actionEvent value
+     */
     public void handleForwardButton(ActionEvent actionEvent) {
         currentWeekStart = currentWeekStart.plusWeeks(1);
         updateWeekHeader();
     }
 
+    /**
+     * Refreshes the week date range and individual day labels.
+     */
     private void updateWeekHeader() {
         LocalDate sundayDate = currentWeekStart;
 
@@ -169,6 +210,9 @@ public class WeekScreenController {
         }
     }
 
+    /**
+     * Displays all-day and timed events in the currently selected week.
+     */
     private void displayWeekEvents() {
 
         // Remove previously displayed event labels
@@ -223,6 +267,10 @@ public class WeekScreenController {
         }
     }
 
+    /**
+     * Displays the selected event's details and provides an option to edit it.
+     * @param e the e value
+     */
     private void showEvent(Event e){
         Alert event = new Alert(Alert.AlertType.INFORMATION);
         DialogPane pane = event.getDialogPane();
@@ -248,6 +296,10 @@ public class WeekScreenController {
         }
     }
 
+    /**
+     * Opens the event editor for creating or editing an event.
+     * @param selectedEvent the selectedEvent value
+     */
     private void openEventScreen(Event selectedEvent) {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(
@@ -281,6 +333,10 @@ public class WeekScreenController {
         }
     }
 
+    /**
+     * Returns the displayed calendar to the current date or week.
+     * @param actionEvent the actionEvent value
+     */
     @FXML
     public void handleTodayButton(ActionEvent actionEvent) {
         currentWeekStart = LocalDate.now().with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.SUNDAY));

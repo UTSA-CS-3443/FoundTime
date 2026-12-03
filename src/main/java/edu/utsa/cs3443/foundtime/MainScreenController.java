@@ -31,6 +31,9 @@ import javafx.stage.Window;
 
 import java.io.IOException;
 
+/**
+ * Manages the MainScreenController functionality for the FoundTime calendar application.
+ */
 public class MainScreenController {
     private EventManager eventManager;
     //private GridPane calendarGrid;
@@ -68,6 +71,9 @@ public class MainScreenController {
     private Timeline eventTimer;
 
     //TODO
+    /**
+     * Initializes the JavaFX screen after its FXML elements have been loaded.
+     */
     public void initialize(){
         currentUser = User.getCurrentUser();
         eventManager = new EventManager();
@@ -84,22 +90,38 @@ public class MainScreenController {
         drawCalendar();
     }
 
+    /**
+     * Advances the month calendar by one month.
+     * @param event the event value
+     */
     public void clickForwardMonthButton(ActionEvent event){
         dateTime = dateTime.plusMonths(1);
         drawCalendar();
     }
 
+    /**
+     * Moves the month calendar back by one month.
+     * @param event the event value
+     */
     public void clickBackMonthButton(ActionEvent event){
         dateTime = dateTime.minusMonths(1);
         drawCalendar();
     }
 
     //TODO
+    /**
+     * Sets the event manager used by this screen.
+     * @param eventManager the eventManager value
+     */
     public void setEventManager(EventManager eventManager){
         this.eventManager = eventManager;
     }
 
     //*TODO*
+    /**
+     * Switches to the week calendar view.
+     * @param event the event value
+     */
     public void handleWeekButton(ActionEvent event) {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/week-screen.fxml"));
@@ -123,6 +145,10 @@ public class MainScreenController {
     }
 
     //*TODO*
+    /**
+     * Switches to the day calendar view.
+     * @param event the event value
+     */
     public void handleDayButton(ActionEvent event) {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/day-screen.fxml"));
@@ -145,11 +171,19 @@ public class MainScreenController {
         }
     }
     //TODO
+    /**
+     * Opens the event editor to create a new event.
+     * @param event the event value
+     */
     public void handleAddEventButton(ActionEvent event){
         openEventScreen(null);
     }
 
     //TODO
+    /**
+     * Returns to the login screen.
+     * @param event the event value
+     */
     public void handleLogOutButton(ActionEvent event){
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/login-screen.fxml"));
@@ -164,6 +198,9 @@ public class MainScreenController {
         }
     }
 
+    /**
+     * Builds the month calendar and displays the events for each date.
+     */
     public void drawCalendar(){
         showUsername.setText(currentUser.getUsername());
         monthLabel.setText(String.valueOf(dateTime.getMonth()));
@@ -226,6 +263,10 @@ public class MainScreenController {
 
     }
 
+    /**
+     * Displays the selected event's details and provides an option to edit it.
+     * @param e the e value
+     */
     private void showEvent(Event e){
         Alert event = new Alert(Alert.AlertType.INFORMATION);
         DialogPane pane = event.getDialogPane();
@@ -251,6 +292,10 @@ public class MainScreenController {
         }
     }
 
+    /**
+     * Opens the event editor for creating or editing an event.
+     * @param selectedEvent the selectedEvent value
+     */
     private void openEventScreen(Event selectedEvent){
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/event-screen.fxml"));
@@ -278,6 +323,9 @@ public class MainScreenController {
         }
     }
 
+    /**
+     * Updates the countdown to the next upcoming event.
+     */
     private void updateEventTimer(){
         LocalDateTime now = LocalDateTime.now();
 
@@ -303,6 +351,10 @@ public class MainScreenController {
         );
     }
 
+    /**
+     * Returns the displayed calendar to the current date or week.
+     * @param actionEvent the actionEvent value
+     */
     @FXML
     public void handleTodayButton(ActionEvent actionEvent) {
         today = ZonedDateTime.now();

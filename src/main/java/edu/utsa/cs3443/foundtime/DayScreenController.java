@@ -25,6 +25,9 @@ import java.util.ArrayList;
 import java.util.Optional;
 
 
+/**
+ * Manages the DayScreenController functionality for the FoundTime calendar application.
+ */
 public class DayScreenController {
 
     private EventManager eventManager;
@@ -43,17 +46,28 @@ public class DayScreenController {
     @FXML private VBox dayAllDay;
 
     //TODO
+    /**
+     * Initializes the JavaFX screen after its FXML elements have been loaded.
+     */
     public void initialize(){
         updateDayHeader();
     }
 
     //TODO
+    /**
+     * Sets the event manager used by this screen.
+     * @param eventManager the eventManager value
+     */
     public void setEventManager(EventManager eventManager){
         this.eventManager = eventManager;
         displayDayEvents();
     }
 
     //TODO
+    /**
+     * Switches to the month calendar view.
+     * @param event the event value
+     */
     public void handleMonthButton(ActionEvent event){
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/main-screen.fxml"));
@@ -75,6 +89,10 @@ public class DayScreenController {
     }
 
     //TODO
+    /**
+     * Switches to the week calendar view.
+     * @param event the event value
+     */
     public void handleWeekButton(ActionEvent event){
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/week-screen.fxml"));
@@ -96,10 +114,18 @@ public class DayScreenController {
     }
 
     //TODO
+    /**
+     * Opens the event editor to create a new event.
+     * @param event the event value
+     */
     public void handleAddEventButton(ActionEvent event){
         openEventScreen(null);
     }
 
+    /**
+     * Returns the displayed calendar to the current date or week.
+     * @param actionEvent the actionEvent value
+     */
     @FXML
     public void handleTodayButton(ActionEvent actionEvent) {
         currentDate = LocalDate.now();
@@ -107,6 +133,10 @@ public class DayScreenController {
     }
 
     //TODO
+    /**
+     * Returns to the login screen.
+     * @param event the event value
+     */
     public void handleLogOutButton(ActionEvent event){
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/login-screen.fxml"));
@@ -119,16 +149,27 @@ public class DayScreenController {
         }
     }
 
+    /**
+     * Moves the displayed day forward.
+     * @param actionEvent the actionEvent value
+     */
     public void handleForwardButton(ActionEvent actionEvent) {
         currentDate = currentDate.plusDays(1);
         updateDayHeader();
     }
 
+    /**
+     * Moves the displayed date backward.
+     * @param actionEvent the actionEvent value
+     */
     public void handleBackButton(ActionEvent actionEvent) {
         currentDate = currentDate.minusDays(1);
         updateDayHeader();
     }
 
+    /**
+     * Refreshes the day view's date labels.
+     */
     private void updateDayHeader() {
         dateLabel.setText(currentDate.format(DateTimeFormatter.ofPattern("MMMM d, yyyy")));
 
@@ -145,6 +186,9 @@ public class DayScreenController {
         }
     }
 
+    /**
+     * Displays the events scheduled for the currently selected day.
+     */
     private void displayDayEvents() {
         dayGrid.getChildren().removeAll(displayedEventLabels);
         displayedEventLabels.clear();
@@ -190,6 +234,10 @@ public class DayScreenController {
         }
     }
 
+    /**
+     * Displays the selected event's details and provides an option to edit it.
+     * @param e the e value
+     */
     private void showEvent(Event e){
         Alert event = new Alert(Alert.AlertType.INFORMATION);
         DialogPane pane = event.getDialogPane();
@@ -215,6 +263,10 @@ public class DayScreenController {
         }
     }
 
+    /**
+     * Opens the event editor for creating or editing an event.
+     * @param selectedEvent the selectedEvent value
+     */
     private void openEventScreen(Event selectedEvent) {
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(CalendarApplication.class.getResource("layouts/event-screen.fxml"));

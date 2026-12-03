@@ -16,6 +16,9 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 
+/**
+ * Manages the LoginController functionality for the FoundTime calendar application.
+ */
 public class LoginController {
     @FXML private TextField username;
     @FXML private PasswordField password;
@@ -30,6 +33,10 @@ public class LoginController {
     }
 
     //TODO: Implement this
+    /**
+     * Attempts to sign in and opens the main calendar screen when authentication succeeds.
+     * @param event the event value
+     */
     public void handleLoginButton(ActionEvent event){
         if(login(username.getText(), password.getText())){
             try {
@@ -50,6 +57,10 @@ public class LoginController {
     }
 
     //TODO: Implement this
+    /**
+     * Opens the sign-up screen.
+     * @param event the event value
+     */
     public void handleSignUp(ActionEvent event){
         //Just changes the screen, doesn't need any other authentication
         try {
@@ -66,6 +77,12 @@ public class LoginController {
     }
 
     //TODO: This authenticates the users
+    /**
+     * Authenticates the supplied credentials and updates the current user.
+     * @param username the username value
+     * @param password the password value
+     * @return whether the operation succeeded
+     */
     private boolean login(String username, String password){
         currentUser = User.authenticate(username, password);
         User.setCurrentUser(currentUser);
