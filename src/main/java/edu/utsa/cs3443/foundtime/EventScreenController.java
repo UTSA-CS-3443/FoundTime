@@ -46,7 +46,9 @@ public class EventScreenController {
      */
     @FXML
     public void initialize() {
-        typeIn.getItems().setAll("Event", "Task");
+        deleteButton.setVisible(false);
+        deleteButton.setManaged(false);
+        typeIn.getItems().setAll("Event", "Task", "School", "Personal", "Meeting", "Other", "Work");
         typeIn.setValue("Event");
         startDateIn.setValue(LocalDate.now());
         endDateIn.setValue(LocalDate.now());
@@ -120,8 +122,6 @@ public class EventScreenController {
             timeComboBox2.setDisable(isNowSelected);
         });
 
-        typeComboBox.getItems().addAll("Event", "Task", "School", "Personal", "Meeting", "Other", "Work");
-        typeComboBox.setValue("Event");
     }
 
     //TODO
@@ -157,9 +157,6 @@ public class EventScreenController {
         timeComboBoxTime.setDisable(isAllDay);
         timeComboBox2.setDisable(isAllDay);
 
-        typeComboBox.setValue(selectedEvent.getType());
-
-
     }
 
     //TODO
@@ -176,28 +173,29 @@ public class EventScreenController {
         LocalDate startDate = startDateIn.getValue();
         LocalDate endDate = endDateIn.getValue();
         boolean isAllDay = allDayCheckBox.isSelected();
+        String type = typeIn.getValue();
 
         if (title.isEmpty()) {
-            statusLabel.setText("Enter an event name.");
+            showValidationError("Enter an event name.");
             return;
         }
         if (startDate == null || endDate == null) {
-            statusLabel.setText("Choose a start and end date.");
+            showValidationError("Choose a start and end date.");
             return;
         }
         if (endDate.isBefore(startDate)) {
-            statusLabel.setText("The end date must not be before the start date.");
+            showValidationError("The end date must not be before the start date.");
             return;
         }
 
         LocalTime startTime = isAllDay ? LocalTime.MIDNIGHT : timeComboBoxTime.getValue();
         LocalTime endTime = isAllDay ? LocalTime.of(23, 59) : timeComboBox2.getValue();
         if (startTime == null || endTime == null) {
-            statusLabel.setText("Choose a start and end time.");
+            showValidationError("Choose a start and end time.");
             return;
         }
         if (startDate.equals(endDate) && endTime.isBefore(startTime)) {
-            statusLabel.setText("The end time must not be before the start time.");
+            showValidationError("The end time must not be before the start time.");
             return;
         }
 
@@ -209,6 +207,13 @@ public class EventScreenController {
 
         Stage stage = (Stage) titleLabel.getScene().getWindow();
         stage.close();
+    }
+
+    private void showValidationError(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR, message, ButtonType.OK);
+        alert.setHeaderText(null);
+        alert.setTitle("Invalid Event");
+        alert.showAndWait();
     }
 
     //TODO

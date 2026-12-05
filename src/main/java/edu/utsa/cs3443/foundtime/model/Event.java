@@ -1,6 +1,8 @@
 package edu.utsa.cs3443.foundtime.model;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.Duration;
+import java.time.LocalDateTime;
 
 /**
  * Manages the Event functionality for the FoundTime calendar application.
@@ -189,13 +191,19 @@ public class Event {
      * @return whether the operation succeeded
      */
     public boolean isAllDayEvent(){
+        if (startDate == null || endDate == null || startTime == null || endTime == null) {
+            return false;
+        }
         if(startDate.isEqual(LocalDate.MIN) && endDate.isEqual(LocalDate.MAX)){
             return true;
         }
-        else if(startTime.equals(LocalTime.of(0, 0)) && endTime.equals(LocalTime.of(23, 59))){
+        if(startTime.equals(LocalTime.MIDNIGHT) && endTime.equals(LocalTime.of(23, 59))){
             return true;
         }
-        return false;
+
+        LocalDateTime start = startDate.atTime(startTime);
+        LocalDateTime end = endDate.atTime(endTime);
+        return !end.isBefore(start) && Duration.between(start, end).compareTo(Duration.ofHours(24)) >= 0;
     }
 
 
