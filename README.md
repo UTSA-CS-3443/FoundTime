@@ -15,4 +15,4 @@ To test the application immediately with pre-loaded events, use:
 Alternatively, click **Sign Up / Create Account** on the login screen to register a new user.
 
 ## Known Issues
-On the day screen, all-day events get stuck at the top instead of appearing on the correct day.
+Events that occur at the same time will overlap incorrectly in the week and day screens. The newer event will cover the old one and may prevent the old one from being accessed.
