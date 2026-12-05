@@ -34,10 +34,6 @@ public class DayScreenController {
     private ArrayList<Label> displayedEventLabels = new ArrayList<>();
     private LocalDate currentDate = LocalDate.now();
     @FXML private GridPane dayGrid;
-    @FXML private Button monthButton;
-    @FXML private Button weekButton;
-    @FXML private Button addEventButton;
-    @FXML private Button logOutButton;
 
     @FXML private Label dateLabel;
     @FXML private Label dayOfWeekLabel;
@@ -45,7 +41,6 @@ public class DayScreenController {
 
     @FXML private VBox dayAllDay;
 
-    //TODO
     /**
      * Initializes the JavaFX screen after its FXML elements have been loaded.
      */
@@ -53,7 +48,6 @@ public class DayScreenController {
         updateDayHeader();
     }
 
-    //TODO
     /**
      * Sets the event manager used by this screen.
      * @param eventManager the eventManager value
@@ -63,7 +57,6 @@ public class DayScreenController {
         displayDayEvents();
     }
 
-    //TODO
     /**
      * Switches to the month calendar view.
      * @param event the event value
@@ -88,7 +81,6 @@ public class DayScreenController {
         }
     }
 
-    //TODO
     /**
      * Switches to the week calendar view.
      * @param event the event value
@@ -113,7 +105,6 @@ public class DayScreenController {
         }
     }
 
-    //TODO
     /**
      * Opens the event editor to create a new event.
      * @param event the event value
@@ -132,7 +123,7 @@ public class DayScreenController {
         updateDayHeader();
     }
 
-    //TODO
+
     /**
      * Returns to the login screen.
      * @param event the event value

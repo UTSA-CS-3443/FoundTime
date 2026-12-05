@@ -28,14 +28,8 @@ public class EventScreenController {
     @FXML private TextField titleLabel;
     @FXML private DatePicker startDateIn;
     @FXML private DatePicker endDateIn;
-    @FXML private TextField startTimeIn;
-    @FXML private TextField endTimeIn;
     @FXML private TextField Location;
     @FXML private TextArea descriptionArea;
-    @FXML private ChoiceBox<String> typeIn;
-    @FXML private Button saveButton;
-    @FXML private Button cancelButton;
-    private Event eventToEdit;
 
     @FXML private ComboBox<LocalTime> timeComboBoxTime;
     @FXML private ComboBox<LocalTime> timeComboBox2;
@@ -118,7 +112,6 @@ public class EventScreenController {
         typeComboBox.setValue("Event");
     }
 
-    //TODO
     /**
      * Sets the event manager used by this screen.
      * @param eventManager the eventManager value
@@ -127,7 +120,6 @@ public class EventScreenController {
         this.eventManager = eventManager;
     }
 
-    //TODO
     /**
      * Loads an existing event's information into the event editor.
      * @param selectedEvent the selectedEvent value
@@ -152,7 +144,6 @@ public class EventScreenController {
 
     }
 
-    //TODO
     /**
      * Validates and saves the event, then closes the editor.
      * @param event the event value
@@ -182,7 +173,6 @@ public class EventScreenController {
         stage.close();
     }
 
-    //TODO
     /**
      * Closes the event editor without saving changes.
      * @param event the event value
@@ -193,7 +183,6 @@ public class EventScreenController {
         stage.close();
     }
 
-    //TODO
     /**
      * Deletes the selected event and closes the editor.
      * @param event the event value

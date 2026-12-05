@@ -114,7 +114,6 @@ public class EventManager {
         return list;
     }
 
-    //TODO: Implement and print a formated event.
     public void displayEvent(){
         System.out.println("PLACEHOLDER: just print all the events in the csv to test");
         for(Event event : allEvents){
@@ -140,7 +139,6 @@ public class EventManager {
                 e.getStartDate(), e.getEndDate(), e.getStartTime(), e.getEndTime(), e.getLocation(), e.getType(), e.getDescription());
     }
 
-    //TODO: This is gonna save to the events file??
     /**
      * Writes all stored events to the events CSV file.
      */
@@ -177,7 +175,6 @@ public class EventManager {
                 + "," + startTimeText + "," + endTimeText + "," + event.getLocation() + "," + event.getType();
     }
 
-    //TODO: Reads and grabs the users events from the events file
     /**
      * Loads event records from the events CSV file.
      */
