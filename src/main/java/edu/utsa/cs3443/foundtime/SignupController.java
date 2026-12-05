@@ -26,7 +26,6 @@ public class SignupController {
     @FXML private PasswordField passwordConfirm;
     @FXML private Label errorLabel;
 
-    //TODO
     /**
      * Initializes the JavaFX screen after its FXML elements have been loaded.
      */
@@ -34,7 +33,6 @@ public class SignupController {
 
     }
 
-    //TODO
     /**
      * Validates the sign-up information and creates a user account when possible.
      * @param event the event value
@@ -86,7 +84,6 @@ public class SignupController {
 
     }
 
-    //TODO
     /**
      * Opens the login screen.
      * @param event the event value
@@ -105,9 +102,6 @@ public class SignupController {
         }
     }
 
-    //signup method not needed.
-
-    //TODO
     /**
      * Finds the next available user ID from the user data file.
      * @return the resulting integer value

@@ -28,10 +28,6 @@ public class WeekScreenController {
     private EventManager eventManager;
     @FXML private GridPane weekGrid;
     private ArrayList<Label> displayedEventLabels = new ArrayList<>();
-    @FXML private Button monthButton;
-    @FXML private Button dayButton;
-    @FXML private Button addEventButton;
-    @FXML private Button logOutButton;
     private LocalDate currentWeekStart = LocalDate.now()
             .with(java.time.temporal.TemporalAdjusters.previousOrSame(
                     java.time.DayOfWeek.SUNDAY));
@@ -47,7 +43,6 @@ public class WeekScreenController {
 
     @FXML private VBox sunAllDay, monAllDay, tueAllDay, wedAllDay, thuAllDay, friAllDay, satAllDay;
 
-    //TODO
     /**
      * Initializes the JavaFX screen after its FXML elements have been loaded.
      */
@@ -55,7 +50,6 @@ public class WeekScreenController {
         updateWeekHeader();
     }
 
-    //TODO
     /**
      * Sets the event manager used by this screen.
      * @param eventManager the eventManager value
@@ -65,7 +59,6 @@ public class WeekScreenController {
         displayWeekEvents();
     }
 
-    //TODO
     /**
      * Switches to the month calendar view.
      * @param event the event value
@@ -90,7 +83,6 @@ public class WeekScreenController {
         }
     }
 
-    //TODO
     /**
      * Switches to the day calendar view.
      * @param event the event value
@@ -133,7 +125,6 @@ public class WeekScreenController {
         }
     }
 
-    //TODO
     /**
      * Opens the event editor to create a new event.
      * @param event the event value
@@ -142,7 +133,6 @@ public class WeekScreenController {
         openEventScreen(null);
     }
 
-    //TODO
     /**
      * Returns to the login screen.
      * @param event the event value
@@ -224,7 +214,6 @@ public class WeekScreenController {
         for (VBox box : allDayBoxes) {
             box.getChildren().clear();
         }
-        //TODO: IF the event starts in day 1 and crosses over to day 2, it should go in the top alongside all day events.
 
         // Go through each day of the week
         for (int day = 0; day < 7; day++) {

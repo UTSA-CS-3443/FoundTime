@@ -32,7 +32,6 @@ public class LoginController {
 
     }
 
-    //TODO: Implement this
     /**
      * Attempts to sign in and opens the main calendar screen when authentication succeeds.
      * @param event the event value
@@ -56,7 +55,6 @@ public class LoginController {
         }
     }
 
-    //TODO: Implement this
     /**
      * Opens the sign-up screen.
      * @param event the event value
@@ -76,7 +74,6 @@ public class LoginController {
         }
     }
 
-    //TODO: This authenticates the users
     /**
      * Authenticates the supplied credentials and updates the current user.
      * @param username the username value

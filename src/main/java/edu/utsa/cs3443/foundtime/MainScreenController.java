@@ -37,41 +37,18 @@ import java.io.IOException;
  */
 public class MainScreenController {
     private EventManager eventManager;
-    //private GridPane calendarGrid;
-    @FXML
-    private GridPane calendarPane;
-
-    @FXML
-    private Button weekButton;
-    @FXML
-    private Button addEventButton;
-    @FXML
-    private Button logOutButton;
-
-
-    @FXML
-    private Label showUsername;
-
-    @FXML
-    private Button forwardMonthButton;
-
-    @FXML
-    private Button backMonthButton;
-
-    @FXML
-    private Label monthLabel;
-    @FXML
-    private Label yearLabel;
+    @FXML private GridPane calendarPane;
+    @FXML private Label showUsername;
+    @FXML private Label monthLabel;
+    @FXML private Label yearLabel;
     ZonedDateTime dateTime;
     ZonedDateTime today;
     private Map<LocalDate, ArrayList<Event>> events;
     private User currentUser;
 
-    @FXML
-    private Label nextEventLabel;
+    @FXML private Label nextEventLabel;
     private Timeline eventTimer;
 
-    //TODO
     /**
      * Initializes the JavaFX screen after its FXML elements have been loaded.
      */
@@ -108,7 +85,6 @@ public class MainScreenController {
         drawCalendar();
     }
 
-    //TODO
     /**
      * Sets the event manager used by this screen.
      * @param eventManager the eventManager value
@@ -117,7 +93,6 @@ public class MainScreenController {
         this.eventManager = eventManager;
     }
 
-    //*TODO*
     /**
      * Switches to the week calendar view.
      * @param event the event value
@@ -144,7 +119,6 @@ public class MainScreenController {
         }
     }
 
-    //*TODO*
     /**
      * Switches to the day calendar view.
      * @param event the event value
@@ -170,7 +144,7 @@ public class MainScreenController {
             e.printStackTrace();
         }
     }
-    //TODO
+
     /**
      * Opens the event editor to create a new event.
      * @param event the event value
@@ -179,7 +153,7 @@ public class MainScreenController {
         openEventScreen(null);
     }
 
-    //TODO
+
     /**
      * Returns to the login screen.
      * @param event the event value
