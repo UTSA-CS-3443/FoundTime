@@ -184,6 +184,10 @@ public class DayScreenController {
         dayGrid.getChildren().removeAll(displayedEventLabels);
         displayedEventLabels.clear();
 
+        if (dayAllDay != null) {
+            dayAllDay.getChildren().clear();
+        }
+
         ArrayList<Event> events = eventManager.getEventsByDate(currentDate);
 
         for (Event event : events) {
