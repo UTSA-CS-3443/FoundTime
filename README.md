@@ -1,7 +1,7 @@
 # FoundTime
 Project Repo for Project 404
 
-FoundTime will be a desktop calendar application that will allow a user to create, edit, and remove events by year, month, week, or day. This app will primarily focus on helping students get ahead of assignments and "find the time" to complete them.
+FoundTime is a desktop calendar application that will allow users to create, edit, and remove events by year, month, week, or day. This app primarily focuses on helping students get ahead of assignments and "find the time" to complete them.
 
 Contributors: Sophia Hasan, Susan Ramos, Victoria Rivas, Aminah Robinson
 
@@ -15,4 +15,4 @@ To test the application immediately with pre-loaded events, use:
 Alternatively, click **Sign Up / Create Account** on the login screen to register a new user.
 
 ## Known Issues
-The only known issue currently involves overlapping events. There is no method of stacking events to show each one.
+On the day screen, all-day events get stuck at the top instead of appearing on the correct day.
