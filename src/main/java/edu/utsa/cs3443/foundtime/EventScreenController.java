@@ -15,7 +15,9 @@ import java.time.format.DateTimeFormatter;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 
-
+/**
+ * Manages the EventScreenController functionality for the FoundTime calendar application.
+ */
 public class EventScreenController {
     public CheckBox allDayCheckBox;
     public Label editLabel;
@@ -38,6 +40,9 @@ public class EventScreenController {
     @FXML private ComboBox<LocalTime> timeComboBoxTime;
     @FXML private ComboBox<LocalTime> timeComboBox2;
 
+    /**
+     * Initializes the JavaFX screen after its FXML elements have been loaded.
+     */
     @FXML
     public void initialize() {
         // Populate 30-minute intervals across the day
@@ -51,11 +56,21 @@ public class EventScreenController {
         // Format display as "9:30 AM" while keeping LocalTime objects underneath
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("h:mm a");
         timeComboBoxTime.setConverter(new StringConverter<LocalTime>() {
+            /**
+             * Converts the time value into display text.
+             * @param t the t value
+             * @return the resulting text
+             */
             @Override
             public String toString(LocalTime t) {
                 return (t == null) ? "" : t.format(formatter);
             }
 
+            /**
+             * Converts text into the corresponding time value.
+             * @param s the s value
+             * @return the selected time
+             */
             @Override
             public LocalTime fromString(String s) {
                 return (s == null || s.isEmpty()) ? null : LocalTime.parse(s, formatter);
@@ -63,11 +78,21 @@ public class EventScreenController {
         });
 
         timeComboBox2.setConverter(new StringConverter<LocalTime>() {
+            /**
+             * Converts the time value into display text.
+             * @param t the t value
+             * @return the resulting text
+             */
             @Override
             public String toString(LocalTime t) {
                 return (t == null) ? "" : t.format(formatter);
             }
 
+            /**
+             * Converts text into the corresponding time value.
+             * @param s the s value
+             * @return the selected time
+             */
             @Override
             public LocalTime fromString(String s) {
                 return (s == null || s.isEmpty()) ? null : LocalTime.parse(s, formatter);
@@ -94,11 +119,19 @@ public class EventScreenController {
     }
 
     //TODO
+    /**
+     * Sets the event manager used by this screen.
+     * @param eventManager the eventManager value
+     */
     public void setEventManager(EventManager eventManager){
         this.eventManager = eventManager;
     }
 
     //TODO
+    /**
+     * Loads an existing event's information into the event editor.
+     * @param selectedEvent the selectedEvent value
+     */
     public void setEventToEdit(Event selectedEvent){
         this.selectedEvent = selectedEvent;
         titleLabel.setText(selectedEvent.getName());
@@ -117,11 +150,14 @@ public class EventScreenController {
         typeComboBox.setValue(selectedEvent.getType());
 
 
-        typeComboBox.getItems().addAll("Event", "Task", "School", "Personal", "Meeting", "Other", "Work");
-        typeIn.setValue("Event");
     }
 
     //TODO
+    /**
+     * Validates and saves the event, then closes the editor.
+     * @param event the event value
+     * @throws IOException if the operation cannot be completed
+     */
     public void handleSaveButton(ActionEvent event) throws IOException {
         String title = titleLabel.getText();
         String location = (Location.getText().isEmpty()) ? "N/A" : Location.getText();
@@ -147,6 +183,10 @@ public class EventScreenController {
     }
 
     //TODO
+    /**
+     * Closes the event editor without saving changes.
+     * @param event the event value
+     */
     public void handleCancelButton(ActionEvent event){
         Node source = (Node) event.getSource();
         Stage stage = (Stage) source.getScene().getWindow();
@@ -154,6 +194,10 @@ public class EventScreenController {
     }
 
     //TODO
+    /**
+     * Deletes the selected event and closes the editor.
+     * @param event the event value
+     */
     public void handleDeleteButton(ActionEvent event){
         eventManager.removeEvent(selectedEvent);
 
