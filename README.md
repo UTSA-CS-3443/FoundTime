@@ -6,7 +6,7 @@ FoundTime is a desktop calendar application that will allow users to create, edi
 Contributors: Sophia Hasan, Susan Ramos, Victoria Rivas, Aminah Robinson
 
 ## Demo / Test Login
-To run FoundTime you do not need any special files, internet access, or other special requirements. Simply run the application on IntelliJ.
+To run FoundTime you do not need any special files, internet access, or other special requirements. Simply run the application on IntelliJ. This program runs on Java 25 SDK.
 
 To test the application immediately with pre-loaded events, use:
 - **Username:** `Test`
