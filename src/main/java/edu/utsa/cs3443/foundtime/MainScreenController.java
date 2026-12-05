@@ -12,6 +12,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
+import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -83,7 +84,6 @@ public class MainScreenController {
         eventTimer.setCycleCount(Animation.INDEFINITE);
         eventTimer.play();
         updateEventTimer();
-
         events = new HashMap<>();
         dateTime = ZonedDateTime.now();
         today = ZonedDateTime.now();
@@ -220,7 +220,13 @@ public class MainScreenController {
         for (int i = 0; i < 6; i++){
             for (int j = 0; j < 7; j++){
                 StackPane pane = new StackPane();
+                pane.setMinHeight(0);
                 pane.setStyle("-fx-background-color: #EEE0E1");
+
+                Rectangle clip = new Rectangle();
+                clip.widthProperty().bind(pane.widthProperty());
+                clip.heightProperty().bind(pane.widthProperty());
+                pane.setClip(clip);
 
                 //adds date text for each box
                 int calcDate = (j+1)+(7*i);
@@ -233,12 +239,17 @@ public class MainScreenController {
                 if (currDate >= 1 && currDate <= endOfMonth){
                     LocalDate date = LocalDate.of(dateTime.getYear(),dateTime.getMonthValue(),currDate);
 
-                    VBox event = new VBox(2);
-                    event.setPadding(new Insets(4,4,4,6));
-                    event.setAlignment(Pos.TOP_LEFT);
+                    BorderPane event = new BorderPane();
+                    event.setMinSize(0,0);
 
                     Text day = new Text(String.valueOf(currDate));
-                    event.getChildren().add(day);
+                    day.setFont(Font.font(10));
+                    BorderPane.setMargin(day, new Insets(4,4,4,6));
+                    event.setTop(day);
+
+                    VBox list = new VBox(2);
+                    list.setPadding(new Insets(0,4,4,6));
+                    list.setFillWidth(true);
 
                     List<Event> userEvents = eventManager.getEventsByDate(date);
 
@@ -248,9 +259,20 @@ public class MainScreenController {
                                 eventLabel.setPadding(new Insets(1, 3, 1, 3));
                                 eventLabel.setStyle("-fx-background-color: " + eventManager.getColor(e) + ";" + "-fx-background-radius: 3;");
                                 eventLabel.setOnMouseClicked(mouseEvent -> showEvent(e));
-                                event.getChildren().add(eventLabel);
+                                list.getChildren().add(eventLabel);
                     }
 
+                    ScrollPane scroll = new ScrollPane(list);
+                    scroll.setFitToWidth(true);
+                    scroll.setPadding(Insets.EMPTY);
+                    scroll.setMinHeight(0);
+                    scroll.setPrefHeight(0);
+                    scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+                    scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+
+                    scroll.setStyle("-fx-background: transparent; -fx-background-color: transparent;");
+
+                    event.setCenter(scroll);
                     pane.getChildren().add(event);
                 }
                     calendarPane.add(pane,j,i);
